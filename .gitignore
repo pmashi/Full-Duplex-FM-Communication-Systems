@@ -1,0 +1,18 @@
+# LaTeX files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.lof
+*.lot
+
+# MATLAB temp files
+*.asv
+*.autosave
+slprj/
+*.slxc
