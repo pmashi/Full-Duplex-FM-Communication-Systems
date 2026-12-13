@@ -1,0 +1,122 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large\bfseries ESE 342 Communication Systems\par}
+    \vspace{1.2cm}
+
+    \noindent\rule{\textwidth}{0.8pt}\par
+    \vspace{0.6cm}
+    {\LARGE\bfseries Design Problem 2 Report\par}
+    \vspace{0.6cm}
+    {\Large FM Full-Duplex radio for\\[0.2cm]
+    Point to Point Communication\par}
+    \vspace{0.7cm}
+    {\large December 15th, 2026\par}
+    \vspace{0.6cm}
+    \noindent\rule{\textwidth}{0.8pt}\par
+
+    \vspace{1.2cm}
+    {\large\bfseries Group Members\par}
+    \vspace{0.6cm}
+    \begin{tabular}{@{}c@{}}
+        People 1, 2, 3
+    \end{tabular}
+
+    \vfill
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\section{Project overview}
+
+The goal of this project is to design and verify a full-duplex frequency modulated (FM) radio communication which allows two people at SBU's West and East campus to communicate wirelessly and simultaneously using headsets. 
+The project is done without the necessary physical equipment required by the design, hence will be completed programmatically. 
+
+The fundamental functions of the radio communication systems involves: 
+\begin{enumerate}
+    \item Capture a person's voice.
+    \item Encode voice using FM.
+    \item Transmit RF signal.
+    \item Propagate the signal through a wireless channel. 
+    \item Receive the RF signal.
+    \item Demodulate the signal to recover the voice. 
+    \item Reproduce the voice through a speaker. 
+\end{enumerate}
+\clearpage
+\section{System theory vs design approach}
+
+\clearpage
+\section{Programming breakdown and description}
+
+\clearpage
+\section{Results}
+
+\clearpage
+\section{Project discussion and evaluation}
+
+\clearpage
+\section{Source code and instructions}
+
+The Python source code is located in the \texttt{simulations} folder.
+Use Python 3.10 or newer. Open a terminal in the project's root folder
+(the folder containing \texttt{simulations} and \texttt{report}).
+
+\subsection{Create and activate a virtual environment}
+A virtual environment keeps the project's Python packages separate from other projects. Create it with: 
+\begin{verbatim}
+    python -m venv .venv
+\end{verbatim}
+Activate it with: 
+\begin{verbatim}
+    .venv\Scripts\activate
+\end{verbatim}
+On macOS or Linux, you can activate it with 
+\begin{verbatim}
+    source .venv/bin/activate
+\end{verbatim}
+
+\subsection{Install dependencies}
+With the environment active, upgrade pip and install NumPy, SciPy, and
+Matplotlib using the project's requirements file:
+\begin{verbatim}
+python -m pip install --upgrade pip
+python -m pip install -r simulations/requirements.txt
+\end{verbatim}
+
+\subsection{Run the Python code}
+To print the link-budget calculations, run:
+\begin{verbatim}
+python simulations/link_budget.py
+\end{verbatim}
+Before running the full simulation, create an \texttt{audio} folder in
+the project root and place the two input recordings,
+\texttt{stationA\_mic.wav} and \texttt{stationB\_mic.wav}, inside it.
+Both recordings must be mono, 16-bit PCM WAV files sampled at 48,000 Hz.
+These input files are not included in the current project folder and
+must be supplied before the full simulation can run.
+Then execute:
+\begin{verbatim}
+python simulations/run_simulations.py
+\end{verbatim}
+The script saves plots and \texttt{results.json} in the \texttt{figures}
+folder and recovered audio in the \texttt{audio} folder. The supporting
+Python modules are imported by the simulation script.
+
+When finished, exit the virtual environment with:
+\begin{verbatim}
+deactivate
+\end{verbatim}
+For future runs, activate the existing environment again; it does not
+need to be recreated. If PowerShell blocks activation, use
+\verb|.\.venv\Scripts\python.exe| in place of \texttt{python} in the
+installation and run commands above; activation is then unnecessary.
+
+\end{document}

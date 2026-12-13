@@ -1,3 +1,6 @@
+future.txt
+.venv/
+hidden/
 # LaTeX files
 *.aux
 *.log
@@ -10,9 +13,3 @@
 *.synctex.gz
 *.lof
 *.lot
-
-# MATLAB temp files
-*.asv
-*.autosave
-slprj/
-*.slxc
