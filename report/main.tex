@@ -1,5 +1,6 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
+\renewcommand{\thesubsection}{\thesection\alph{subsection})}
 
 \begin{document}
 \begin{titlepage}
@@ -35,10 +36,13 @@
 \clearpage
 
 \pagenumbering{arabic}
-\section{Project overview}
+% The cover page is item 1 in the required report structure.
+\setcounter{section}{0}
+\section{Summary}
 
 The goal of this project is to design and verify a full-duplex frequency modulated (FM) radio communication which allows two people at SBU's West and East campus to communicate wirelessly and simultaneously using headsets. 
-The project is done without the necessary physical equipment required by the design, hence will be completed programmatically. 
+
+The project was done without the necessary physical equipment required by the design, hence will be completed programmatically using Python 3.12.10. This language was chosen as it is capable of making required computations and generating necessary plots for the results of this experiment. (It is also, in our opinion, better than the alternative of using MATLAB.) 
 
 The fundamental functions of the radio communication systems involves: 
 \begin{enumerate}
@@ -51,25 +55,72 @@ The fundamental functions of the radio communication systems involves:
     \item Reproduce the voice through a speaker. 
 \end{enumerate}
 \clearpage
-\section{System theory vs design approach}
+\section{Detailed project requirements and specifications}
+% State measurable requirements and the criteria used to verify them.
 
 \clearpage
-\section{Programming breakdown and description}
+\section{Possible solutions}
+\subsection{Frequency Division Duplexing Architecture}
+To satisfy a full-duplex communication requirement, Frequency Division Duplexing (FDD) will be selected as the duplexing architecture. FDD enables simultaneous transmission and reception by assigning distinct carrier frequencies to the two communication directions. 
+
+Station A transmit at carrier frequency $f_1$ and receives at $f_2$, and Station B will be equipped with the vice versa. It will be assumed that $f_1 \ne f_2$. 
+
+Unlike time divison duplexing (another architecture we considered), FDD does not require alternating between transmission and reception. Furthermore, it reduces the complexity of self-interference suppression compared to in-band full-duplex communication. 
+
+The two possible solutions considered will both follow the FDD architecture: separate transmission and reception vs a shared antenna utilizing an RF duplexer. 
+
+\subsection{Solution 1: FDD with Separate Antennas}
+
+The first proposed solution utilizes two independent antennas at each station, one dedicated to transmission and the other to reception. 
+
+Each station consists of an integrated headset, an audio codec, a digital baseband processor, an AD9363 RF transceiver, and separate transmitting and receiving RF paths. Frequency modulation is implemented through digital in-phase and quadrature (I/Q) signal processing, while the AD9363 performs RF upconversion, downconversion, and associated signal conditioning. 
+
+The proposed architecture maximizes the use of the AD9363's integrated functionality to minimize the amount of external circuitry required. 
+
+
+
+
+\subsection{Solution 2: FDD with a Shared Antenna}
+\subsection{Comparative Analysis}
+\subsection{Selected Design}
+% Include a block diagram and an upper-level discussion of each solution.
+% Compare pros and cons, including technical, budgetary, economic,
+% and environmental constraints.
 
 \clearpage
-\section{Results}
+\section{Optimal solution design choice}
+\subsection{Detailed system block diagram and sub-assembly descriptions}
+% Describe all sub-assemblies and their interfaces.
+
+\subsection{Theoretical analysis of the communication link}
+% Show how the selected design satisfies the specific design constraints.
+
+\subsection{Simulation results}
+% Include time-domain waveforms, spectra, SNR performance, phase error
+% response, and recovered signals under controlled noise and frequency
+% offsets. Accompany every plot with discussion; avoid raw output dumps.
 
 \clearpage
-\section{Project discussion and evaluation}
+\section{Discussion}
 
 \clearpage
-\section{Source code and instructions}
+\section{References}
+
+\clearpage
+\section{Appendices}
+\subsection{Technical specification sheet}
+
+\clearpage
+\subsection{Bill of material}
+
+\clearpage
+\subsection{Source code and instructions}
 
 The Python source code is located in the \texttt{simulations} folder.
 Use Python 3.10 or newer. Open a terminal in the project's root folder
 (the folder containing \texttt{simulations} and \texttt{report}).
 
-\subsection{Create and activate a virtual environment}
+\subsubsection{Create and activate a virtual environment}
 A virtual environment keeps the project's Python packages separate from other projects. Create it with: 
 \begin{verbatim}
     python -m venv .venv
@@ -83,7 +134,7 @@ On macOS or Linux, you can activate it with
     source .venv/bin/activate
 \end{verbatim}
 
-\subsection{Install dependencies}
+\subsubsection{Install dependencies}
 With the environment active, upgrade pip and install NumPy, SciPy, and
 Matplotlib using the project's requirements file:
 \begin{verbatim}
@@ -91,7 +142,7 @@ python -m pip install --upgrade pip
 python -m pip install -r simulations/requirements.txt
 \end{verbatim}
 
-\subsection{Run the Python code}
+\subsubsection{Run the Python code}
 To print the link-budget calculations, run:
 \begin{verbatim}
 python simulations/link_budget.py
