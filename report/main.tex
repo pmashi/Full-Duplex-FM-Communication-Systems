@@ -60,14 +60,7 @@ The fundamental functions of the radio communication systems involves:
 
 \clearpage
 \section{Possible solutions}
-\subsection{Frequency Division Duplexing Architecture}
-To satisfy a full-duplex communication requirement, Frequency Division Duplexing (FDD) will be selected as the duplexing architecture. FDD enables simultaneous transmission and reception by assigning distinct carrier frequencies to the two communication directions. 
-
-Station A transmit at carrier frequency $f_1$ and receives at $f_2$, and Station B will be equipped with the vice versa. It will be assumed that $f_1 \ne f_2$. 
-
-Unlike time divison duplexing (another architecture we considered), FDD does not require alternating between transmission and reception. Furthermore, it reduces the complexity of self-interference suppression compared to in-band full-duplex communication. 
-
-The two possible solutions considered will both follow the FDD architecture: separate transmission and reception vs a shared antenna utilizing an RF duplexer. 
+To satisfy a full-duplex communcation requirement, three potential architectures are considered: frequency division duplexing (FDD) with separate antennas, FDD with shared antennas and time division duplexing. 
 
 \subsection{Solution 1: FDD with Separate Antennas}
 
@@ -93,7 +86,43 @@ The following are advantages and disadvantages of this solution:
 \end{itemize}
 
 \subsection{Solution 2: FDD with a Shared Antenna}
+The second solution utilizes a single antenna at each station connected to the transmitter and receiver through an RF duplexer. The duplexer separates the transmit and receive signals through frequency-selective filtering, allowing both communication directions to operate simultaneously through a common antenna. 
+\textbf{Advantages:}
+\begin{itemize}
+    \item Supports simultaneous transmission and reception. 
+    \item Requires only one antenna per station. 
+    \item Reduces physical dimensions and antenna mounting requirements. 
+    \item Provides a defined level of TX/RX isolation through duplexer. 
+    \item Potentially reduces hardware costs by elimating additional antennas. 
+\end{itemize}
+\textbf{Disadvantages:}
+\begin{itemize}
+    \item Requires a frequency-specific RF duplexer. 
+    \item Introduces insertion losses in both transmission and reception paths. 
+    \item Restricts carrier frequency selection to the duplexer's supported passbands. 
+    \item May require additional matching and filtering circuitry. 
+    \item Component availability and duplexer specifications may restrict implementation. 
+\end{itemize}
+\subsection{Solution 3: Time Division Duplexing (TDD)}
+The third solution utilizes a common cerrier frequency for transmission and reception. TDD separates incoming and outgoing signals in the time domain by assigning alternating time intervals to transmission and reception. 
 
+Each station switches between transmitting and receiving according to the synchronized timing schedule. 
+\textbf{Advantages:}
+\begin{itemize}
+    \item Requires only one RF frequency channel.
+    \item Can operate using one antenna per station.
+    \item Significantly reduces simultaneous transmitter-to-receiver self-interference.
+    \item Eliminates the need for a frequency-selective duplexer.
+    \item Compatible with the AD9363's integrated TDD capabilities.
+\end{itemize}
+\textbf{Disadvantages:}
+\begin{itemize}
+    \item - Does not support simultaneous RF transmission and reception.
+    \item Requires synchronization between communication stations.
+    \item Introduces switching, buffering, and timing overhead.
+    \item May introduce additional audio latency.
+    \item Requires additional control logic to coordinate transmission and reception intervals.
+\end{itemize}
 \subsection{Comparative Analysis}
 
 \subsection{Selected Design}
