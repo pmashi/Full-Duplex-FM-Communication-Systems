@@ -60,14 +60,15 @@ The fundamental functions of the radio communication systems involves:
 
 \clearpage
 \section{Possible solutions}
-To satisfy a full-duplex communcation requirement, three potential architectures are considered: frequency division duplexing (FDD) with separate antennas, FDD with shared antennas and time division duplexing. 
+Three potential architectures are considered: frequency division duplexing (FDD) with separate antennas, FDD with shared antennas and time division duplexing (TDD). 
+
+Each station consists of an integrated headset, an audio codec, a digital baseband processor, an AD9363 RF transceiver, and separate transmitting and receiving RF paths. Frequency modulation is implemented through digital in-phase and quadrature (I/Q) signal processing, while the AD9363 performs RF upconversion, downconversion, and associated signal conditioning. 
+
+The main difference between the three solutions is how the transmitted and received signals are separated.
 
 \subsection{Solution 1: FDD with Separate Antennas}
 
-The first proposed solution utilizes two independent antennas at each station, one dedicated to transmission and the other to reception. Distinct carrier frequencies are assigned to the two communication directions, allowing simultaneous transmission and reception. Bandpass filters and physical antenna separation are used to mitigate electromagnetic coupling and self-interference. 
-
-Each station consists of an integrated headset, an audio codec, a digital baseband processor, an AD9363 RF transceiver, and separate transmitting and receiving RF paths. Frequency modulation is implemented through digital in-phase and quadrature (I/Q) signal processing, while the AD9363 performs RF upconversion, downconversion, and associated signal conditioning. The proposed architecture maximizes the use of the AD9363's integrated functionality to minimize the amount of external circuitry required. 
-The following are advantages and disadvantages of this solution:
+The first proposed solution uses two independent antennas at each station, one dedicated to transmission and the other to reception. Station A transmits at carrier frequency $f_1$ and receives at $f_2$, while Station B transmits at $f_2$ and receives at $f_1$, where $f_1 \neq f_2$. This allows both stations to transmit and receive simultaneously. Bandpass filters and physical antenna separation are used to mitigate electromagnetic coupling and self-interference. 
 
 \textbf{Advantages:} 
 \begin{itemize}
@@ -81,8 +82,7 @@ The following are advantages and disadvantages of this solution:
 \begin{itemize}
     \item Requires two antennas per station, potentially increasing hardware costs. 
     \item Requires addtional physical space for antenna placement. 
-    \item Electromagnetic coupling between antennas may introduce self-interference. 
-    \item Requires sufficient antenna isolation and RF filtering. 
+    \item Requires sufficient antenna separation and RF filtering to reduce self-interference.
 \end{itemize}
 
 \subsection{Solution 2: FDD with a Shared Antenna}
@@ -101,12 +101,13 @@ The second solution utilizes a single antenna at each station connected to the t
     \item Introduces insertion losses in both transmission and reception paths. 
     \item Restricts carrier frequency selection to the duplexer's supported passbands. 
     \item May require additional matching and filtering circuitry. 
-    \item Component availability and duplexer specifications may restrict implementation. 
+    \item Component availability and duplexer specifications may limit available design options.
 \end{itemize}
 \subsection{Solution 3: Time Division Duplexing (TDD)}
 The third solution utilizes a common cerrier frequency for transmission and reception. TDD separates incoming and outgoing signals in the time domain by assigning alternating time intervals to transmission and reception. 
 
-Each station switches between transmitting and receiving according to the synchronized timing schedule. 
+Each station switches between transmitting and receiving according to a synchronized timing schedule. An RF switch connects the shared antenna to either the transmitting or receiving RF path.
+
 \textbf{Advantages:}
 \begin{itemize}
     \item Requires only one RF frequency channel.
@@ -117,19 +118,12 @@ Each station switches between transmitting and receiving according to the synchr
 \end{itemize}
 \textbf{Disadvantages:}
 \begin{itemize}
-    \item - Does not support simultaneous RF transmission and reception.
+    \item Does not support simultaneous RF transmission and reception.
     \item Requires synchronization between communication stations.
-    \item Introduces switching, buffering, and timing overhead.
+    \item Requires additional processing for switching and buffering.
     \item May introduce additional audio latency.
     \item Requires additional control logic to coordinate transmission and reception intervals.
 \end{itemize}
-\subsection{Comparative Analysis}
-
-\subsection{Selected Design}
-
-% Include a block diagram and an upper-level discussion of each solution.
-% Compare pros and cons, including technical, budgetary, economic,
-% and environmental constraints.
 
 \clearpage
 \section{Optimal solution design choice}
@@ -146,6 +140,53 @@ Each station switches between transmitting and receiving according to the synchr
 
 \clearpage
 \section{Discussion}
+\subsection{Selection of the Optimal Solution}
+
+Solution 1, FDD with separate transmitting and receiving
+antennas, was selected based on the technical, budgetary,
+economic, and environmental constraints of the project.
+
+\textbf{Technical Considerations:}
+Both FDD solutions satisfy the requirement for simultaneous
+transmission and reception. However, Solution 1 provides
+greater flexibility in carrier frequency selection and
+antenna placement without requiring a frequency-specific
+RF duplexer. Since communication takes place between two
+fixed stations on the West and East campuses, the additional
+space required for separate antennas is assumed to be
+acceptable. Solution 3 was rejected because it does not
+support simultaneous RF transmission and reception.
+
+\textbf{Budgetary Considerations:}
+Solution 1 requires two additional antennas across the
+entire system compared to Solutions 2 and 3. Although this
+may increase hardware and installation costs, it eliminates
+the cost of an RF duplexer. The potential additional expense
+is considered acceptable given the increased design
+flexibility.
+
+\textbf{Economic Considerations:}
+Separate transmitting and receiving RF paths allow individual
+components to be maintained, replaced, or upgraded
+independently. Changes to the operating frequencies would
+also not require replacing a frequency-specific duplexer,
+potentially reducing future redesign and maintenance costs.
+
+\textbf{Environmental Considerations:}
+Solution 1 requires additional antennas, cables, and mounting
+hardware, resulting in greater material consumption.
+However, since the system consists of only two fixed
+stations, the additional material requirements are
+considered acceptable. The modular RF paths may also
+reduce electronic waste by allowing individual components
+to be replaced when necessary.
+
+Overall, Solution 1 was selected because its technical
+advantages and design flexibility outweigh the potential
+increase in hardware costs and material consumption.
+Its feasibility for communication over the approximately
+2 km distance between the two stations will be evaluated
+through link budget, noise, and self-interference analyses.
 
 \clearpage
 \section{References}

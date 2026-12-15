@@ -1,0 +1,79 @@
+<mxfile host="65bd71144e">
+    <diagram id="V3crRZu5TM4EmwXLZbDT" name="Page-1">
+        <mxGraphModel dx="413" dy="315" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="90" width="300" x="270" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="90" x="290" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="80" width="260" x="290" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="70" x="470" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="100" width="300" x="270" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-43" edge="1" parent="1" style="edgeStyle=none;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="505" y="340" as="sourcePoint"/>
+                        <mxPoint x="505" y="270" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="50" width="110" x="450" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="70" x="300" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-37" edge="1" parent="1" source="Yxx6pZLc_KkqFfNN8evM-2" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="Yxx6pZLc_KkqFfNN8evM-16">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Microphone" vertex="1">
+                    <mxGeometry height="30" width="90" x="290" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-42" edge="1" parent="1" source="Yxx6pZLc_KkqFfNN8evM-14" style="edgeStyle=none;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Yxx6pZLc_KkqFfNN8evM-3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="DAC" vertex="1">
+                    <mxGeometry height="30" width="50" x="480" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-40" edge="1" parent="1" source="Yxx6pZLc_KkqFfNN8evM-16" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yxx6pZLc_KkqFfNN8evM-20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="ADC" vertex="1">
+                    <mxGeometry height="30" width="50" x="310" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Integrated Headset" vertex="1">
+                    <mxGeometry height="30" width="130" x="355" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Audio Codec" vertex="1">
+                    <mxGeometry height="30" width="90" x="375" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="50" width="110" x="280" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Digital Baseband Processor" vertex="1">
+                    <mxGeometry height="30" width="170" x="335" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="FM Modulator" vertex="1">
+                    <mxGeometry height="30" width="100" x="285" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="FM Demodulator" vertex="1">
+                    <mxGeometry height="30" width="110" x="450" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="90" x="460" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="Yxx6pZLc_KkqFfNN8evM-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Speaker" vertex="1">
+                    <mxGeometry height="30" width="70" x="470" y="150" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
