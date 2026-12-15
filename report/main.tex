@@ -71,18 +71,33 @@ The two possible solutions considered will both follow the FDD architecture: sep
 
 \subsection{Solution 1: FDD with Separate Antennas}
 
-The first proposed solution utilizes two independent antennas at each station, one dedicated to transmission and the other to reception. 
+The first proposed solution utilizes two independent antennas at each station, one dedicated to transmission and the other to reception. Distinct carrier frequencies are assigned to the two communication directions, allowing simultaneous transmission and reception. Bandpass filters and physical antenna separation are used to mitigate electromagnetic coupling and self-interference. 
 
-Each station consists of an integrated headset, an audio codec, a digital baseband processor, an AD9363 RF transceiver, and separate transmitting and receiving RF paths. Frequency modulation is implemented through digital in-phase and quadrature (I/Q) signal processing, while the AD9363 performs RF upconversion, downconversion, and associated signal conditioning. 
+Each station consists of an integrated headset, an audio codec, a digital baseband processor, an AD9363 RF transceiver, and separate transmitting and receiving RF paths. Frequency modulation is implemented through digital in-phase and quadrature (I/Q) signal processing, while the AD9363 performs RF upconversion, downconversion, and associated signal conditioning. The proposed architecture maximizes the use of the AD9363's integrated functionality to minimize the amount of external circuitry required. 
+The following are advantages and disadvantages of this solution:
 
-The proposed architecture maximizes the use of the AD9363's integrated functionality to minimize the amount of external circuitry required. 
-
-
-
+\textbf{Advantages:} 
+\begin{itemize}
+    \item Supports simultaneous transmission and reception.
+    \item Eliminates the need for dedicated RF duplexer.
+    \item Provides greater flexibility in carrier frequency selection. 
+    \item Allows independent selection, placement, and optimization of antennas. 
+    \item Avoids duplexer-related insertion losses. 
+\end{itemize}
+\textbf{Disadvantages:}
+\begin{itemize}
+    \item Requires two antennas per station, potentially increasing hardware costs. 
+    \item Requires addtional physical space for antenna placement. 
+    \item Electromagnetic coupling between antennas may introduce self-interference. 
+    \item Requires sufficient antenna isolation and RF filtering. 
+\end{itemize}
 
 \subsection{Solution 2: FDD with a Shared Antenna}
+
 \subsection{Comparative Analysis}
+
 \subsection{Selected Design}
+
 % Include a block diagram and an upper-level discussion of each solution.
 % Compare pros and cons, including technical, budgetary, economic,
 % and environmental constraints.
