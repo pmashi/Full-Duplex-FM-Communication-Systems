@@ -1,5 +1,16 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+
 \renewcommand{\thesubsection}{\thesection\alph{subsection})}
 
 \begin{document}
@@ -14,8 +25,8 @@
     \vspace{0.6cm}
     {\LARGE\bfseries Design Problem 2 Report\par}
     \vspace{0.6cm}
-    {\Large FM Full-Duplex radio for\\[0.2cm]
-    Point to Point Communication\par}
+    {\Large FM Full-Duplex Radio for\\[0.2cm]
+    Point-to-Point Communication\par}
     \vspace{0.7cm}
     {\large December 15th, 2026\par}
     \vspace{0.6cm}
@@ -25,7 +36,9 @@
     {\large\bfseries Group Members\par}
     \vspace{0.6cm}
     \begin{tabular}{@{}c@{}}
-        People 1, 2, 3
+        Pei Ma\\[0.2cm]
+        Stephanie Dai\\[0.2cm]
+        Dalton Bruccoleri
     \end{tabular}
 
     \vfill
@@ -40,23 +53,91 @@
 \setcounter{section}{0}
 \section{Summary}
 
-The goal of this project is to design and verify a full-duplex frequency modulated (FM) radio communication which allows two people at SBU's West and East campus to communicate wirelessly and simultaneously using headsets. 
+We designed a full-duplex FM radio link for two headset users on
+Stony Brook University's West and East campuses. The stations use
+separate transmit and receive antennas. West transmits at 905 MHz
+and East at 925 MHz, allowing both users to speak at once.
 
-The project was done without the necessary physical equipment required by the design, hence will be completed programmatically using Python 3.12.10. This language was chosen as it is capable of making required computations and generating necessary plots for the results of this experiment. (It is also, in our opinion, better than the alternative of using MATLAB.) 
+The fundamental operations of the proposed communication system 
+are as follows:
 
-The fundamental functions of the radio communication systems involves: 
 \begin{enumerate}
-    \item Capture a person's voice.
-    \item Encode voice using FM.
-    \item Transmit RF signal.
-    \item Propagate the signal through a wireless channel. 
-    \item Receive the RF signal.
-    \item Demodulate the signal to recover the voice. 
-    \item Reproduce the voice through a speaker. 
+    \item Capture the user's voice through a microphone.
+    \item Convert the analog audio signal into a digital signal.
+    \item Filter and process the audio signal to retain the 
+    desired speech frequency range.
+    \item Perform frequency modulation on the processed signal.
+    \item Convert the modulated signal to the desired radio 
+    frequency (RF) and transmit it through an antenna.
+    \item Propagate the transmitted signal through the wireless 
+    communication channel.
+    \item Receive the RF signal at the opposing station.
+    \item Demodulate and process the received signal to recover 
+    the original speech.
+    \item Convert the recovered digital signal into an analog 
+    signal and reproduce the speech through the headset.
 \end{enumerate}
+
+Three possible communication architectures were considered: 
+frequency division duplexing (FDD) with separate antennas, FDD 
+with a shared antenna, and time division duplexing (TDD). After 
+evaluating the technical, budgetary, economic, and environmental 
+constraints associated with each solution, FDD with separate 
+transmitting and receiving antennas was selected. The proposed 
+design uses carrier frequencies of 905 MHz and 925 MHz, with 
+each station incorporating an AD9363 RF transceiver, a Zynq-7010 
+processor, and an ADAU1761 audio codec.
+
+Since physical hardware was unavailable, the proposed system
+was evaluated through theoretical calculations and Python
+simulations. The analysis examined bandwidth, signal-to-noise
+ratio (SNR), phase and frequency errors, and the transmission
+and recovery of recorded speech.
+
+The simulations demonstrated successful speech recovery in
+both directions. Although the recovered speech was intelligible,
+noticeable background static was present, and the proposed
+20 dB SNR requirement was not met. Further improvements and
+physical testing are necessary to verify the system's
+performance under actual operating conditions.
+
 \clearpage
 \section{Detailed project requirements and specifications}
 % State measurable requirements and the criteria used to verify them.
+
+The assignment calls for two people to speak and listen at the
+same time using headsets connected to AD9363 radios. We interpret
+full duplex to mean that neither radio interrupts reception to
+transmit. The distance, speech passband and numerical performance
+targets below are design choices rather than measured site conditions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.67\linewidth}@{}}
+\toprule
+Requirement & Verification criterion \\
+\midrule
+Campus link & Evaluate both directions over an assumed 2 km path,
+including the same 15 dB excess loss allowance in each direction. \\
+Full duplex & Recover two distinct messages over the same time
+interval without switching either station out of receive mode. \\
+Headset audio & Preserve the 300--3400 Hz speech band from microphone
+input to headphone output. Check both band edges and a 1 kHz reference. \\
+Audio quality & Obtain at least 20 dB recovered speech SNR in each
+direction after aligning the reference and recovered recordings. \\
+Channel occupancy & Check that the central 98\% of the transmitted
+power fits inside the assigned 25 kHz channel when centered. \\
+Frequency accuracy & Reduce the worst modeled carrier offset to less
+than 500 Hz in magnitude before final channel selection. \\
+Local interference & Limit the increase in receiver noise power to
+1 dB when the local transmitter is enabled. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Python simulations test the signal processing and assumed propagation
+model. Verifying the physical link also requires measurements of
+antenna isolation, receiver sensitivity and the actual campus path.
 
 \clearpage
 \section{Possible solutions}
@@ -67,6 +148,18 @@ Each station consists of an integrated headset, an audio codec, a digital baseba
 The main difference between the three solutions is how the transmitted and received signals are separated.
 
 \subsection{Solution 1: FDD with Separate Antennas}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\linewidth]{../diagrams/sol1-comm_sys.png}
+    \caption{Separate-antenna FDD across the 2 km link.
+    West Campus transmits on $f_1$ while East Campus
+    transmits on $f_2$. Each receiver listens on the
+    other station's transmit frequency, so neither user
+    has to pause to hear the other.}
+    \label{fig:sol1-comm-sys}
+\end{figure}
+
 
 The first proposed solution uses two independent antennas at each station, one dedicated to transmission and the other to reception. Station A transmits at carrier frequency $f_1$ and receives at $f_2$, while Station B transmits at $f_2$ and receives at $f_1$, where $f_1 \neq f_2$. This allows both stations to transmit and receive simultaneously. Bandpass filters and physical antenna separation are used to mitigate electromagnetic coupling and self-interference. 
 
@@ -81,20 +174,38 @@ The first proposed solution uses two independent antennas at each station, one d
 \textbf{Disadvantages:}
 \begin{itemize}
     \item Requires two antennas per station, potentially increasing hardware costs. 
-    \item Requires addtional physical space for antenna placement. 
+    \item Requires additional physical space for antenna placement. 
     \item Requires sufficient antenna separation and RF filtering to reduce self-interference.
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.53\linewidth]{../diagrams/sol1-station.png}
+    \caption{Signal paths at one FDD station. Follow the left column down from the microphone to the transmit antenna and the right column up from the receive antenna to the speaker. The transmit filter suppresses harmonics, while the receive filter attenuates signals outside the selected band.}
+    \label{fig:sol1-station}
+\end{figure}
+\clearpage
 \subsection{Solution 2: FDD with a Shared Antenna}
 The second solution utilizes a single antenna at each station connected to the transmitter and receiver through an RF duplexer. The duplexer separates the transmit and receive signals through frequency-selective filtering, allowing both communication directions to operate simultaneously through a common antenna. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\linewidth]{../diagrams/sol2-comm_sys.png}
+    \caption{Shared-antenna FDD. Both carriers use the same antenna at each campus at the same time. The duplexers have opposite frequency assignments: the transmit band at West Campus is the receive band at East Campus.}
+    \label{fig:sol2-comm_sys}
+\end{figure}
+
+
+
 \textbf{Advantages:}
 \begin{itemize}
     \item Supports simultaneous transmission and reception. 
     \item Requires only one antenna per station. 
     \item Reduces physical dimensions and antenna mounting requirements. 
-    \item Provides a defined level of TX/RX isolation through duplexer. 
-    \item Potentially reduces hardware costs by elimating additional antennas. 
+    \item Provides a defined level of TX/RX isolation through the duplexer. 
+    \item Potentially reduces hardware costs by eliminating additional antennas. 
 \end{itemize}
+\newpage
 \textbf{Disadvantages:}
 \begin{itemize}
     \item Requires a frequency-specific RF duplexer. 
@@ -103,10 +214,26 @@ The second solution utilizes a single antenna at each station connected to the t
     \item May require additional matching and filtering circuitry. 
     \item Component availability and duplexer specifications may limit available design options.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.53\linewidth]{../diagrams/sol2-station.png}
+    \caption{Inside a shared-antenna station, the duplexer connects the transmitter and receiver to a common antenna port. Its two frequency-selective paths pass the outgoing and incoming carriers while limiting leakage from the local transmitter into the receiver.}
+    \label{fig:sol2-station}
+\end{figure}
+\clearpage
 \subsection{Solution 3: Time Division Duplexing (TDD)}
-The third solution utilizes a common cerrier frequency for transmission and reception. TDD separates incoming and outgoing signals in the time domain by assigning alternating time intervals to transmission and reception. 
+The third solution utilizes a common carrier frequency for transmission and reception. TDD separates incoming and outgoing signals in the time domain by assigning alternating time intervals to transmission and reception. 
 
 Each station switches between transmitting and receiving according to a synchronized timing schedule. An RF switch connects the shared antenna to either the transmitting or receiving RF path.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\linewidth]{../diagrams/sol3-comm_sys.png}
+    \caption{Time division duplexing over one carrier. In one time slot West Campus transmits and East Campus receives. In the next, the stations reverse roles. The two arrows represent alternating transmissions, not simultaneous RF signals.}
+    \label{fig:sol3-comm_sys}
+\end{figure}
+
+
 
 \textbf{Advantages:}
 \begin{itemize}
@@ -116,6 +243,7 @@ Each station switches between transmitting and receiving according to a synchron
     \item Eliminates the need for a frequency-selective duplexer.
     \item Compatible with the AD9363's integrated TDD capabilities.
 \end{itemize}
+\newpage
 \textbf{Disadvantages:}
 \begin{itemize}
     \item Does not support simultaneous RF transmission and reception.
@@ -125,19 +253,691 @@ Each station switches between transmitting and receiving according to a synchron
     \item Requires additional control logic to coordinate transmission and reception intervals.
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.53\linewidth]{../diagrams/sol3-station.png}
+    \caption{TDD station with a timed RF switch. During a transmit slot the switch connects the transmitter to the antenna; during a receive slot it connects the antenna to the receiver. The two stations must coordinate their switching times.}
+    \label{fig:sol3-station}
+\end{figure}
 \clearpage
-\section{Optimal solution design choice}
-\subsection{Detailed system block diagram and sub-assembly descriptions}
-% Describe all sub-assemblies and their interfaces.
+\section{Optimal Solution Design Choice}
 
-\subsection{Theoretical analysis of the communication link}
-% Show how the selected design satisfies the specific design constraints.
+The selected solution consists of two full-duplex FM radio
+stations located approximately 2 km apart on the West and
+East campuses of Stony Brook University. Each station uses
+an AD9363 RF transceiver, a digital baseband processor, an
+audio codec, and an integrated headset. Both stations use
+identical hardware configurations with their transmitting
+and receiving frequencies exchanged.
+
+\subsection{Detailed System Block Diagram and
+Sub-Assembly Descriptions}
+
+The AD9363 supports an RF operating frequency range of
+325 MHz to 3.8 GHz \cite{ad9363}. Two frequency bands
+considered for this design were 902--928 MHz and
+2400--2483.5 MHz. Although the latter provides a larger
+available bandwidth, the additional bandwidth is unnecessary
+for voice communication. The 902--928 MHz band was selected
+due to its lower free-space propagation loss for equal
+antenna gains.
+
+The West Campus station transmits at 905 MHz and receives
+at 925 MHz, while the East Campus station transmits at
+925 MHz and receives at 905 MHz. These frequencies provide
+a 20 MHz separation between carriers while maintaining
+a 3 MHz separation from the nearest band boundaries.
+
+Since communication occurs between two fixed locations,
+TE Connectivity Y8966 directional Yagi antennas were
+selected for their 896--970 MHz operating range and
+nominal gain of 9 dBi \cite{y8966}. To reduce coupling
+between the local transmitting and receiving antennas,
+orthogonal polarizations are used at each station.
+Antennas communicating across campuses use matching
+polarizations, as shown in Figure \ref{fig:overall_system}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.91\linewidth]{../diagrams/optimal-comm_sys.png}
+    \caption{Selected 2 km campus link. The West transmitter and East receiver use vertical polarization (V) at 905 MHz. The East transmitter and West receiver use horizontal polarization (H) at 925 MHz. Each pair matches across the link, while the two antennas at each site are cross-polarized to reduce local coupling.}
+    \label{fig:overall_system}
+\end{figure}
+
+
+The internal signal paths of each station are shown in
+Figure \ref{fig:station_architecture}. The microphone
+of a Logitech H111 integrated headset is connected to
+an Analog Devices ADAU1761 audio codec. The ADAU1761
+was selected for its integrated microphone bias circuitry,
+programmable gain amplifiers, analog-to-digital converters
+(ADCs), digital-to-analog converters (DACs), and headphone
+drivers \cite{adau1761}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.53\linewidth]{../diagrams/optimal-station.png}
+    \caption{West Campus signal path. The ADAU1761 digitizes microphone audio at 48 kS/s. The Zynq-7010 generates FM I/Q samples for the AD9363, which upconverts them to 905 MHz. On reception, the AD9363 downconverts the 925 MHz signal, the processor demodulates it, and the codec drives the headphones. East Campus reverses the carrier and polarization assignments.}
+    \label{fig:station_architecture}
+\end{figure}
+
+
+
+
+The microphone signal is sampled at 48 kHz with a
+resolution of 16 bits. Since the highest frequency
+of interest is 3400 Hz, the minimum sampling frequency
+according to the sampling theorem is 6800 Hz. A standard
+audio sampling rate of 48 kHz was selected to simplify
+digital filtering and sampling rate conversion.
+
+The digital audio samples are transferred through an
+I$^2$S interface to an AMD Xilinx Zynq-7010
+(XC7Z010-1CLG225C) processor. The programmable logic
+of the Zynq allows the transmitting and receiving
+operations to run concurrently, while its processing
+system configures the audio codec and RF transceiver
+through I$^2$C and SPI, respectively \cite{zynq}.
+
+The processor filters the microphone signal between
+300 Hz and 3400 Hz, applies pre-emphasis, and limits
+the signal amplitude before FM modulation. The audio
+signal is interpolated by a factor of five to obtain
+a sampling frequency of 240 kHz. Frequency modulation
+is performed digitally to generate the in-phase and
+quadrature (I/Q) components of the transmitted signal.
+
+The modulated signal is further interpolated by a
+factor of ten to obtain a proposed AD9363 digital
+interface rate of 2.4 MS/s. Integer sampling rate
+conversions were selected to simplify interpolation
+and decimation between the audio and RF processing
+stages. The final interface rate must be verified
+against the AD9363 clock configuration.
+
+The AD9363 converts the digital I/Q samples into analog
+signals using its integrated 12-bit DACs and upconverts
+the signal to the selected carrier frequency. Although
+the AD9363 contains two transmitters and two receivers,
+only one of each is required at each station. The
+integrated frequency synthesizers, transmitter
+attenuator, low-noise amplifier, and gain control
+circuitry reduce the number of external RF components
+required \cite{ad9363}.
+
+The differential transmitter output is connected to
+a proposed Johanson Technology 0900BL15C0050001E balun
+to interface with the single-ended $50\,\Omega$
+transmission line. A Mini-Circuits LFCN-1000+ low-pass
+filter suppresses harmonic emissions before the signal
+is delivered to the transmitting antenna through
+LMR-400 coaxial cable.
+
+On the receiving side, a Mini-Circuits CBP-915C+
+bandpass filter reduces out-of-band interference.
+Its passband extends from 902.5 MHz to 927.5 MHz,
+covering both selected carrier frequencies
+\cite{cbp915}. A Mini-Circuits TC4-14+ transformer
+is proposed to interface the transmission line with
+the differential receiver input. The final impedance
+matching and bias networks must be verified against
+the AD9363 RF port characteristics.
+
+The received signal is amplified, downconverted,
+and digitized using the integrated receiver circuitry
+and 12-bit ADCs of the AD9363. A nominal RF front-end
+bandwidth of 1 MHz is proposed, followed by a narrower
+25 kHz digital channel filter in the Zynq processor.
+The processor corrects carrier frequency errors,
+demodulates the received signal, and applies
+de-emphasis and audio filtering.
+
+The recovered audio is downsampled to 48 kHz and
+returned to the ADAU1761, where the DAC and headphone
+drivers reproduce the original speech through the
+headset. The transmitting and receiving operations
+occur continuously.
+
+A 40 MHz temperature-compensated crystal oscillator
+(TCXO) provides the AD9363 reference clock, while a
+12.288 MHz reference clock is used for the audio codec,
+corresponding to 256 times the audio sampling frequency.
+An external 5 V DC supply and local voltage regulators
+provide the required supply voltages for the transceiver,
+audio codec, processor, and supporting circuitry.
+
+\clearpage
+\subsection{Theoretical Analysis of the Communication Link}
+
+Let $m(t)$ represent the microphone signal after filtering
+between 300 Hz and 3400 Hz. Since the noise power spectral
+density at the output of an FM discriminator increases
+with the square of the audio frequency, pre-emphasis
+is applied before modulation to increase the relative
+amplitude of higher-frequency speech components.
+A complementary de-emphasis filter is applied after
+demodulation.
+
+The ideal pre-emphasis and de-emphasis transfer functions
+are given by
+
+\begin{equation}
+    H_{\mathrm{pre}}(s)=1+s\tau,
+    \qquad
+    H_{\mathrm{de}}(s)=\frac{1}{1+s\tau}.
+\end{equation}
+
+A time constant of $750\,\mu\mathrm{s}$ is proposed,
+corresponding to a corner frequency of approximately
+212 Hz. The pre-emphasized signal is scaled and limited
+to produce a normalized message signal $u(t)$, where
+$|u(t)|\leq1$.
+
+For frequency modulation, the instantaneous carrier
+frequency varies according to the amplitude of the
+message signal. The instantaneous frequency and
+corresponding transmitted waveform are
+
+\begin{equation}
+    f_i(t)=f_c+\Delta f\,u(t)
+\end{equation}
+
+\begin{equation}
+    s(t)=A_c\cos\left(
+    2\pi f_ct+
+    2\pi\Delta f\int_0^t u(\lambda)\,d\lambda
+    \right),
+    \label{eq:fm_modulation}
+\end{equation}
+
+where $A_c$ is the carrier amplitude, $f_c$ is the
+carrier frequency, and $\Delta f$ is the maximum
+frequency deviation. A peak deviation of 5 kHz was
+selected as a compromise between transmission
+bandwidth and recovered audio SNR.
+
+For a sinusoidal message at the maximum audio frequency,
+the corresponding modulation index is
+
+\begin{equation}
+    \beta=\frac{\Delta f}{f_m}
+    =\frac{5000}{3400}=1.47.
+\end{equation}
+
+Using Carson's rule, the approximate bandwidth occupied
+by the modulated signal is
+
+\begin{equation}
+    B_{\mathrm{FM}}
+    \approx2(\Delta f+f_H)
+    =2(5000+3400)
+    =16.8\,\mathrm{kHz}.
+    \label{eq:carson}
+\end{equation}
+
+A channel bandwidth of 25 kHz was selected to accommodate
+the modulated signal and provide additional room for
+filter transitions and residual frequency errors. This
+leaves approximately 4.1 kHz on either side of the
+estimated occupied spectrum.
+
+In the physical system, the AD9363 generates the RF
+carrier through its integrated frequency synthesizers.
+However, directly simulating a 905 MHz or 925 MHz carrier
+would require an unnecessarily high sampling frequency.
+The FM signal can instead be represented in complex
+baseband form as
+
+\begin{equation}
+    x(t)=e^{j\phi(t)},
+    \qquad
+    \phi(t)=2\pi\Delta f
+    \int_0^t u(\lambda)\,d\lambda.
+\end{equation}
+
+The real and imaginary components of $x(t)$ represent
+the in-phase and quadrature signals, respectively.
+For digital implementation, the phase integral is
+approximated using a cumulative sum:
+
+\begin{align}
+    \phi[n]&=\phi[n-1]+
+    \frac{2\pi\Delta f}{f_s}u[n],
+    \label{eq:phase_accumulation}\\
+    x[n]&=e^{j\phi[n]}.
+    \label{eq:complex_fm}
+\end{align}
+
+A sampling frequency of 240 kHz is used for the
+complex baseband model. This is sufficiently above
+the estimated FM bandwidth and allows the modulation
+and demodulation processes to be simulated without
+generating the RF carrier directly.
+
+The received complex baseband signal is modeled as
+
+\begin{equation}
+    r[n]=Ax[n]
+    e^{j(2\pi f_{\mathrm{off}}n/f_s+\phi_0)}
+    +w[n]+i[n],
+    \label{eq:received_signal}
+\end{equation}
+
+where $A$ represents channel attenuation,
+$f_{\mathrm{off}}$ is the carrier frequency offset,
+$\phi_0$ is the initial phase offset, $w[n]$ represents
+additive white Gaussian noise (AWGN), and $i[n]$
+represents residual interference.
+
+Since the two stations use independent reference
+oscillators, their carrier frequencies may differ
+slightly from the intended operating frequencies.
+Assuming a tolerance of $\pm2.5$ ppm at each station,
+the maximum relative frequency error is 5 ppm.
+For the higher carrier frequency, the maximum offset is
+
+\begin{equation}
+    f_{\mathrm{off,max}}
+    =925\times10^6(5\times10^{-6})
+    =4625\,\mathrm{Hz}.
+\end{equation}
+
+This exceeds the available 4100 Hz guard bandwidth.
+Therefore, the frequency offset must be estimated and
+corrected before applying the final channel filter.
+For an estimated offset $\hat{f}_{\mathrm{off}}$, the
+frequency-corrected signal is
+
+\begin{equation}
+    r_c[n]=r[n]
+    e^{-j2\pi\hat{f}_{\mathrm{off}}n/f_s}.
+    \label{eq:frequency_correction}
+\end{equation}
+
+After channel filtering, FM demodulation is performed
+by calculating the phase difference between consecutive
+complex samples:
+
+\begin{equation}
+    \hat{u}[n]=
+    \frac{f_s}{2\pi\Delta f}
+    \arg\left(y[n]y^*[n-1]\right),
+    \label{eq:fm_demodulation}
+\end{equation}
+
+where $y[n]$ represents the filtered, frequency-corrected
+signal. A constant phase offset cancels during this
+operation, while an uncompensated frequency offset
+introduces an additional phase increment between
+successive samples. The recovered message is then
+passed through the de-emphasis and audio filters.
+
+The required transmitter power is determined by
+considering the applicable emission limits and the
+propagation losses between the two stations.
+Under 47 CFR Section 15.249, the fundamental field
+strength limit for operation under this provision
+in the 902--928 MHz band is 50 mV/m at a distance
+of 3 m \cite{fcc15249}.
+
+The equivalent isotropically radiated power (EIRP)
+can be estimated under free-space conditions as
+
+\begin{equation}
+    P_{\mathrm{EIRP}}
+    =\frac{(Er)^2}{30}
+    =\frac{(0.05\times3)^2}{30}
+    =0.75\,\mathrm{mW},
+\end{equation}
+
+which corresponds to approximately $-1.25$ dBm.
+A nominal 3 dB margin below this estimate was selected,
+giving a proposed EIRP of $-4.25$ dBm.
+
+Assuming a transmitting antenna gain of 9 dBi and
+4 dB of transmitting circuitry and cable losses,
+the required transmitter output power is
+
+\begin{equation}
+    P_t=P_{\mathrm{EIRP}}+L_t-G_t
+    =-4.25+4-9
+    =-9.25\,\mathrm{dBm}.
+\end{equation}
+
+The AD9363 data sheet specifies a typical maximum
+output power of 8 dBm at 800 MHz \cite{ad9363}.
+The proposed output power is considerably below
+this value, making an external power amplifier
+unnecessary for the initial design. The actual
+radiated emissions must be verified before physical
+operation.
+
+The received signal power is determined using the
+Friis transmission equation \cite{lecture11}:
+
+\begin{equation}
+    P_r=P_tG_tG_r
+    \left(\frac{c}{4\pi df_c}\right)^2,
+\end{equation}
+
+where $G_t$ and $G_r$ are the transmitting and receiving
+antenna gains in linear units, $d$ is the communication
+distance, and $c$ is the speed of light. The corresponding
+free-space path loss in decibels is
+
+\begin{equation}
+    L_{\mathrm{FSPL}}
+    =20\log_{10}\left(\frac{4\pi df_c}{c}\right).
+    \label{eq:fspl}
+\end{equation}
+
+At a distance of 2 km, the free-space path losses
+are 97.60 dB and 97.79 dB for the 905 MHz and
+925 MHz carriers, respectively. For comparison,
+the free-space path loss at 2.45 GHz is approximately
+106.25 dB, supporting the selection of the lower
+operating frequency band.
+
+An additional 15 dB environmental loss allowance
+is assumed to account for buildings, vegetation,
+reflections, and other obstructions between the
+two campuses. The receiver path loss is estimated
+at 3.5 dB, including the coaxial cable, bandpass
+filter, impedance transformer, and connectors.
+
+Including these losses, the received signal power
+at the AD9363 input is
+
+\begin{equation}
+    \begin{split}
+        P_r={}&P_t+G_t+G_r-L_t-L_r\\
+        &-L_{\mathrm{FSPL}}-L_{\mathrm{env}}.
+    \end{split}
+    \label{eq:link_budget}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Calculated RF link budget at 2 km.}
+    \label{tab:link_budget}
+    \begin{tabular}{lrr}
+        \toprule
+        Parameter & 905 MHz & 925 MHz \\
+        \midrule
+        Transmitter power (dBm) & $-9.25$ & $-9.25$ \\
+        Transmitter loss (dB) & $-4.00$ & $-4.00$ \\
+        TX antenna gain (dBi) & $9.00$ & $9.00$ \\
+        Free-space path loss (dB) & $-97.60$ & $-97.79$ \\
+        Environmental loss (dB) & $-15.00$ & $-15.00$ \\
+        RX antenna gain (dBi) & $9.00$ & $9.00$ \\
+        Receiver loss (dB) & $-3.50$ & $-3.50$ \\
+        \midrule
+        Received power (dBm) & $-111.35$ & $-111.54$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The 925 MHz link experiences slightly greater
+propagation loss and is therefore used as the
+weaker link in the remaining calculations.
+
+The thermal noise power within the receiver bandwidth
+is given by
+
+\begin{equation}
+    P_N=kTB,
+\end{equation}
+
+where $k$ is Boltzmann's constant, $T$ is the noise
+temperature, and $B$ is the equivalent noise bandwidth.
+At 290 K, the thermal noise spectral density is
+approximately $-174$ dBm/Hz.
+
+The AD9363 data sheet specifies a typical receiver
+noise figure of 2.5 dB at 800 MHz and maximum receiver
+gain \cite{ad9363}. A noise figure of 3 dB is assumed
+for the selected operating frequencies. Using a
+25 kHz equivalent noise bandwidth, the receiver
+input noise power is
+
+\begin{align}
+    P_{N,\mathrm{RX}}
+    &=-174+10\log_{10}(25000)+3\\
+    &=-127.02\,\mathrm{dBm}.\nonumber
+\end{align}
+
+The resulting carrier-to-noise ratio (CNR) for
+the weaker link is
+
+\begin{equation}
+    \mathrm{CNR}
+    =-111.54-(-127.02)
+    =15.48\,\mathrm{dB}.
+\end{equation}
+
+For an ideal FM discriminator operating above the
+FM threshold, the approximate output SNR for a
+sinusoidal message without pre-emphasis or
+de-emphasis is
+
+\begin{equation}
+    \left(\frac{S}{N}\right)_{\mathrm{out}}
+    \approx
+    \frac{3}{2}
+    \left(\frac{\Delta f}{W}\right)^2
+    \frac{B_{\mathrm{CH}}}{W}
+    \left(\frac{C}{N}\right)_{\mathrm{in}},
+    \label{eq:fm_snr}
+\end{equation}
+
+where $W=3400$ Hz is the highest message frequency,
+$B_{\mathrm{CH}}=25000$ Hz is the receiver channel
+bandwidth, and all ratios are expressed in linear units.
+
+For a peak frequency deviation of 5 kHz, the
+corresponding FM improvement factor in decibels is
+
+\begin{equation}
+    G_{\mathrm{FM}}
+    =10\log_{10}\left[
+    \frac{3}{2}
+    \left(\frac{5000}{3400}\right)^2
+    \frac{25000}{3400}
+    \right]
+    =13.78\,\mathrm{dB}.
+\end{equation}
+
+The estimated recovered audio SNR is therefore
+
+\begin{equation}
+    \mathrm{SNR}_{\mathrm{out}}
+    \approx15.48+13.78
+    =29.26\,\mathrm{dB}.
+\end{equation}
+
+The ideal sinusoidal output SNR exceeds the minimum
+requirement of 20 dB by approximately 9.26 dB.
+This calculation provides a reference for the
+simulation, since actual speech contains varying
+amplitudes and is affected by filtering, interference,
+and FM threshold effects.
+
+An additional consideration for full-duplex operation
+is the interference produced by the local transmitter.
+Assuming 45 dB of isolation through antenna separation
+and orthogonal polarization, the transmitter leakage
+at the receiver input is
+
+\begin{align}
+    P_{\mathrm{leak}}
+    &=P_t-L_t-L_{\mathrm{iso}}-L_r\\
+    &=-9.25-4-45-3.5\nonumber\\
+    &=-61.75\,\mathrm{dBm}.\nonumber
+\end{align}
+
+The local transmitter leakage is approximately
+49.79 dB stronger than the desired received signal.
+Although the two carriers are separated by 20 MHz,
+the interfering signal may still affect receiver
+gain and sensitivity before digital filtering.
+
+To limit the increase in the receiver noise floor
+to 1 dB, the maximum allowable residual in-channel
+interference power is
+
+\begin{align}
+    P_{I,\max}
+    &=P_{N,\mathrm{RX}}
+    +10\log_{10}\left(10^{1/10}-1\right)\\
+    &=-132.89\,\mathrm{dBm}.\nonumber
+\end{align}
+
+The offset carrier leakage and residual in-channel
+interference must be evaluated separately. The
+assumed antenna isolation and propagation losses
+require experimental verification, and additional
+RF filtering may be necessary if excessive receiver
+desensitization occurs.
 
 \subsection{Simulation results}
-% Include time-domain waveforms, spectra, SNR performance, phase error
-% response, and recovered signals under controlled noise and frequency
-% offsets. Accompany every plot with discussion; avoid raw output dumps.
+\paragraph{Time-domain recovery.}
+We first bypassed the channel to check the FM modulator and
+demodulator alone. The recovered 1 kHz tone followed the input
+throughout the plotted interval. After accounting for the one
+sample lost in phase differencing, the mean squared error was
+$5.89\times10^{-30}$. This checks the numerical implementation,
+not the quality of the radio link.
 
+\begin{figure}[H]\centering
+\includegraphics[width=.78\linewidth]{../figures/fm_time_domain.pdf}
+\caption{Noiseless 1 kHz test. The middle trace shows the real
+component of the complex FM signal. Its oscillations spread out
+as the instantaneous frequency approaches zero. The top and bottom
+traces show the input and demodulated audio.}
+\end{figure}
+
+\paragraph{Occupied bandwidth.}
+We measured the interval between the 1st and 99th percentiles
+of cumulative spectral power. At 1 kHz the measured width and
+Carson's estimate were both 12.0 kHz. At 3.4 kHz the measured
+width was 13.6 kHz, compared with the 16.8 kHz estimate. The
+carrier and first two sideband pairs already accounted for at
+least 98\% of the power in the latter test. Both centered test
+signals fit the 25 kHz channel.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.81\linewidth]{../figures/fm_spectrum.pdf}
+\caption{FM spectra for 1 kHz and 3.4 kHz inputs at 5 kHz peak
+deviation. The spacing between adjacent spectral lines equals
+the input frequency. Carson's rule estimates bandwidth rather
+than specifying a sharp spectral cutoff.}
+\end{figure}
+
+\paragraph{Noise performance.}
+The modeled noise floor was $-127.00$ dBm, giving 15.65 dB CNR
+at 905 MHz and 15.46 dB at 925 MHz. Evaluating $kTB$ directly
+instead of rounding the thermal noise density to $-174$ dBm/Hz
+accounts for the 0.02 dB difference from Section 4b.
+For a reference $m[n]$ and recovered signal $\hat m[n]$, we used
+\[
+\mathrm{SNR}_{\mathrm{rec}}=10\log_{10}
+\frac{\sum_n m[n]^2}{\sum_n(m[n]-\hat m[n])^2}.
+\]
+This measure counts filtering and distortion as well as noise.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.81\linewidth]{../figures/fm_snr.pdf}
+\caption{Recovered 1 kHz tone SNR versus channel CNR. Each
+simulated value is the median of ten trials. The comparison
+curve uses the high-CNR FM approximation for a full-deviation tone.}
+\end{figure}
+
+At 15.46 dB CNR the simulated tone SNR was 29.99 dB, 0.75 dB
+above the predicted 29.24 dB. At 6 dB CNR the simulated value
+fell to 14.49 dB, compared with 19.78 dB predicted. This departure
+at low CNR is consistent with the FM threshold effect. The first
+tested point above 20 dB output SNR was 8 dB CNR for this tone.
+
+\paragraph{Phase and frequency errors.}
+Changing the initial phase from $-180^\circ$ to $180^\circ$ in
+$30^\circ$ steps gave tone SNRs between 29.79 and 30.02 dB.
+A constant phase cancels when the receiver subtracts successive
+phase samples. A carrier offset instead adds a phase increment
+on every sample.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.79\linewidth]{../figures/fm_errors.pdf}
+\caption{Response to initial phase (top) and carrier offset
+(bottom) on the 925 MHz link. The lower plot compares tone
+recovery with and without frequency correction at 15 offsets
+between $-4625$ and $+4625$ Hz.}
+\end{figure}
+
+At $+4625$ Hz the receiver estimated $+4384.62$ Hz. The remaining
+240.38 Hz was the largest absolute residual in the sweep and
+was below 500 Hz. The corrected and uncorrected SNR curves are
+close because the audio bandpass filter rejects the DC component
+produced by a constant offset. The result does not establish
+equal tolerance for speech near the channel edges.
+
+\paragraph{Two-way tone test.}
+Before using speech, we sent a different test tone in each
+direction. The receiver recovered the 700 Hz tone at East with
+36.45 dB SNR and the 1500 Hz tone at West with 31.15 dB SNR.
+Both results exceed 20 dB, but these steady tones do not have
+the pauses or large variations in amplitude found in speech.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.86\linewidth]{../figures/demo_duplex.pdf}
+\caption{Original and recovered tones over the same 10 ms interval.
+The upper trace contains seven cycles and the lower trace contains
+fifteen. The recovered waveforms follow the respective inputs
+despite the modeled noise and carrier offsets.}
+\end{figure}
+
+\paragraph{Recorded speech.}
+We processed both recordings over the same time interval,
+padding the shorter input with silence. Each path included
+300--3400 Hz filtering, pre-emphasis, FM transmission through
+a noisy channel, frequency correction, demodulation and
+de-emphasis. The reference was the band-limited input before
+pre-emphasis. We excluded the first and last 0.1 s of each
+record from the calculation.
+
+\begin{table}[H]\centering
+\caption{Recorded speech results. The second SNR column includes
+a modeled 1 dB increase in receiver noise. Frequency residuals
+are signed values from the baseline run.}
+\label{tab:speech}
+\small
+\begin{tabular}{lrrr}\toprule
+Direction & Baseline SNR & Raised-noise SNR & Residual \\
+\midrule
+West to East & 10.46 dB & 9.51 dB & $+177.35$ Hz\\
+East to West & 7.08 dB & 6.11 dB & $-195.22$ Hz\\
+\bottomrule\end{tabular}
+\end{table}
+
+Speech was understandable on playback, but substantial static
+was audible in the background. Even before adding the modeled
+noise rise, the two directions fell short of 20 dB by 9.54 and
+12.92 dB, respectively. Both residual frequency offsets met
+the 500 Hz limit.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.92\linewidth]{../figures/speech_duplex.pdf}
+\caption{Band-limited input and recovered speech in each direction.
+The shorter input ends in zero padding, but the receiver continues
+to process channel noise during that interval.}
+\label{fig:speech}
+\end{figure}
+
+The contrast is clearest after 3.5 s in Figure~\ref{fig:speech}.
+The West speaker continues talking, while the East input is silent.
+The recovered East-to-West signal still fluctuates about zero.
+This noise is consistent with the static heard during playback
+and contributes to the error even when no one is speaking.
 \clearpage
 \section{Discussion}
 \subsection{Selection of the Optimal Solution}
@@ -158,12 +958,17 @@ acceptable. Solution 3 was rejected because it does not
 support simultaneous RF transmission and reception.
 
 \textbf{Budgetary Considerations:}
-Solution 1 requires two additional antennas across the
-entire system compared to Solutions 2 and 3. Although this
-may increase hardware and installation costs, it eliminates
-the cost of an RF duplexer. The potential additional expense
-is considered acceptable given the increased design
-flexibility.
+The estimated cost of the proposed system is \$1,604,
+corresponding to \$802 per station, as detailed in
+Appendix~\ref{app:bom}. The antennas and transmission
+lines account for \$560, or approximately 35\% of the
+total estimated cost. Although Solution 1 requires two
+additional antennas and transmission lines compared to
+the shared-antenna architectures, it eliminates the need
+for a dedicated RF duplexer at each station. The
+additional hardware expense is considered acceptable
+given the flexibility in component selection, antenna
+placement, and operating frequency.
 
 \textbf{Economic Considerations:}
 Separate transmitting and receiving RF paths allow individual
@@ -184,28 +989,251 @@ to be replaced when necessary.
 Overall, Solution 1 was selected because its technical
 advantages and design flexibility outweigh the potential
 increase in hardware costs and material consumption.
-Its feasibility for communication over the approximately
-2 km distance between the two stations will be evaluated
-through link budget, noise, and self-interference analyses.
 
+\subsection{Performance and Limitations}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparison of design specifications and
+simulation results.}
+\label{tab:performance_comparison}
+\begin{tabular}{lccc}
+\toprule
+Parameter & Target & Result & Status \\
+\midrule
+Channel occupancy & $\leq 25$ kHz & 13.6 kHz & Pass \\
+Residual frequency offset & $<500$ Hz & 240.38 Hz & Pass \\
+Reference tone SNR & $\geq 20$ dB & 29.99 dB & Pass \\
+West-to-East speech SNR & $\geq 20$ dB & 10.46 dB & Fail \\
+East-to-West speech SNR & $\geq 20$ dB & 7.08 dB & Fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:performance_comparison} summarizes the
+performance of the proposed communication system under
+the simulated operating conditions. The occupied bandwidth
+and residual frequency offset remained within their
+specified limits for the tested signals. Although the
+reference tone satisfied the SNR requirement, neither
+recorded speech transmission achieved the desired 20 dB
+SNR. This demonstrates the importance of evaluating the
+communication system using practical speech signals in
+addition to ideal sinusoidal inputs.
+
+The frequency correction and test-tone bandwidth checks passed,
+but the design did not meet the recovered speech SNR requirement.
+The tone test drives the modulator to full deviation every cycle.
+Speech is scaled according to its largest emphasized peak, so most
+samples use less deviation. A good result for a sustained tone
+therefore does not guarantee clean speech.
+
+The two links differed in CNR by only 0.19 dB, whereas their
+speech SNRs differed by 3.38 dB. The recordings also differed
+in content and duration. Padded silence contributes little
+reference power while receiver noise continues to accumulate.
+For a three-second recording padded to six seconds, stationary
+noise alone would lower the full-record ratio by roughly 3 dB
+relative to scoring the original duration, ignoring edge trimming.
+That effect alone cannot explain the shortfall in Table~\ref{tab:speech}.
+
+The next test should send the same recording in both directions
+and report both the full-record score and a score restricted to
+the original speech interval. Comparing the signal before and
+after emphasis, first without noise and then at the modeled CNR,
+would help separate processing distortion from channel noise.
+A CNR sweep using speech would then show how much additional
+link margin is needed. The present results do not verify the
+headset response at both audio band edges.
+
+The estimated local leakage of $-61.75$ dBm is nearly 50 dB
+stronger than the desired signal. The simulation imposed a 1 dB
+noise rise; it did not measure receiver desensitization. Because
+the external receive filter passes both carriers, a hardware test
+must compare reception of the same weak signal with the local
+transmitter off and on. The modeled 2 km path also needs field
+verification before the design can be considered ready for use.
 \clearpage
 \section{References}
+\begin{thebibliography}{99}
+
+\bibitem{ad9363}
+Analog Devices,
+\textit{AD9363 RF Agile Transceiver Data Sheet},
+Rev. D, 2016.
+Available:
+\url{https://www.analog.com/media/en/technical-documentation/data-sheets/AD9363.pdf}
+
+\bibitem{ug570}
+Analog Devices,
+\textit{AD9361 Reference Manual},
+UG-570.
+Available:
+\url{https://www.analog.com/media/en/technical-documentation/user-guides/AD9361_Reference_Manual_UG-570.pdf}
+
+\bibitem{adau1761}
+Analog Devices,
+\textit{ADAU1761 Low Power Stereo Audio CODEC
+with SigmaDSP Data Sheet}.
+Available:
+\url{https://www.analog.com/en/products/adau1761.html}
+
+\bibitem{zynq}
+AMD Xilinx,
+\textit{Zynq-7000 SoC Technical Reference Manual},
+UG585.
+
+\bibitem{cbp915}
+Mini-Circuits,
+\textit{CBP-915C+ Surface Mount Bandpass Filter
+Data Sheet}.
+Available:
+\url{https://www.minicircuits.com/pdfs/CBP-915C+.pdf}
+
+\bibitem{y8966}
+TE Connectivity,
+\textit{Y8966 Directional Yagi Antenna}.
+Available:
+\url{https://www.te.com/en/product-Y8966.html}
+
+\bibitem{fcc15249}
+Federal Communications Commission,
+\textit{47 CFR Section 15.249: Operation Within
+the Bands 902--928 MHz, 2400--2483.5 MHz,
+5725--5875 MHz, and 24.0--24.25 GHz}.
+Available:
+\url{https://www.law.cornell.edu/cfr/text/47/15.249}
+
+\bibitem{lecture11}
+Stony Brook University,
+\textit{ESE 342: Communication Systems,
+Lecture 11R},
+Friis Transmission Equation and Environmental
+Attenuation, pp. 20, 31.
+
+\bibitem{lecture24}
+Stony Brook University,
+\textit{ESE 342: Communication Systems,
+Lecture 24R},
+Frequency Deviation and Bandwidth, p. 28.
+
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Technical Specification Sheet}
+\label{app:specs}
+
+The two stations use identical hardware. West transmits at 905 MHz
+with vertical polarization and receives at 925 MHz with horizontal
+polarization. East reverses both assignments. The values below
+describe the proposed design, not measured hardware performance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.44\linewidth}p{.50\linewidth}@{}}
+\toprule
+Parameter & Specification \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{System requirements and design targets}}\\
+Link & Point-to-point FM, simultaneous FDD \\
+Design distance & 2 km, West to East Campus \\
+Speech passband & 300--3400 Hz \\
+Recovered speech SNR & At least 20 dB in each direction \\
+Residual frequency offset & Below 500 Hz after correction \\
+Allowable receiver noise rise & At most 1 dB from residual interference \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Station configuration}}\\
+Audio interface & 16-bit PCM at 48 kS/s over I$^2$S \\
+Pre-emphasis and de-emphasis & Matched $750\,\mu\mathrm{s}$ time constants \\
+Complex baseband rate & 240 kS/s \\
+Proposed radio interface & 2.4 MS/s complex I/Q; CMOS data, SPI control \\
+RF transceiver & AD9363, one TX and one RX active; 12-bit converters \cite{ad9363} \\
+Carrier separation & 20 MHz \\
+Peak deviation & $\pm5$ kHz \\
+Carson bandwidth estimate & 16.8 kHz per direction \\
+Front end / digital channel & 1 MHz proposed / 25 kHz nominal \\
+RF reference / audio clock & 40 MHz ($\pm2.5$ ppm) / 12.288 MHz \\
+Antenna gain / feed impedance & 9 dBi peak / $50\,\Omega$ \cite{y8966} \\
+Radio output / estimated EIRP & $-9.25$ dBm / $-4.25$ dBm \\
+Station power input & 5 V DC, locally regulated \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Link model assumptions}}\\
+TX / RX feed losses & 4.0 dB / 3.5 dB \\
+Excess propagation loss & 15 dB \\
+Receiver IC noise figure & 3 dB at the selected carriers (assumed) \\
+Noise temperature & 290 K \\
+Local antenna isolation & 45 dB (assumed, not a measured minimum) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The 25 kHz channel is selected digitally. The external receiver
+filter passes both carriers and cannot by itself provide the
+required transmitter isolation \cite{cbp915}.
 
 \clearpage
-\section{Appendices}
-\subsection{Technical specification sheet}
+\section{Bill of Materials}
+\label{app:bom}
+
+Quantities cover both stations. Unit costs are planning allowances
+in US dollars, not supplier quotations. A set includes the listed
+parts for one station. The estimate assumes custom boards rather
+than complete SDR development kits.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.52\linewidth}rrr@{}}
+\toprule
+Component or assembly & Qty. & Unit (\$) & Total (\$) \\
+\midrule
+Analog Devices AD9363ABCZ & 2 & 120 & 240 \\
+AMD XC7Z010-1CLG225C & 2 & 75 & 150 \\
+Analog Devices ADAU1761BCPZ & 2 & 15 & 30 \\
+Logitech H111 (981-000612) & 2 & 20 & 40 \\
+3.5 mm TRRS jack and audio passives & 2 sets & 5 & 10 \\
+DDR3 memory and boot flash & 2 sets & 20 & 40 \\
+40 MHz TCXO and 12.288 MHz oscillator & 2 sets & 20 & 40 \\
+\midrule
+Johanson 0900BL15C0050001E TX balun & 2 & 3 & 6 \\
+Mini-Circuits TC4-14+ RX transformer & 2 & 6 & 12 \\
+Mini-Circuits LFCN-1000+ TX filter & 2 & 5 & 10 \\
+Mini-Circuits CBP-915C+ RX filter & 2 & 8 & 16 \\
+TE Connectivity Y8966 Yagi antenna & 4 & 100 & 400 \\
+LMR-400 coax, 6 m terminated run & 4 & 40 & 160 \\
+Antenna mounts and feed protection & 2 sets & 50 & 100 \\
+\midrule
+5 V DC adapter & 2 & 15 & 30 \\
+Regulators and power sequencing & 2 sets & 25 & 50 \\
+RF matching, decoupling and connectors & 2 sets & 20 & 40 \\
+Indoor enclosure & 2 & 15 & 30 \\
+\midrule
+Materials subtotal & & & 1404 \\
+PCB fabrication and assembly allowance & 2 & 100 & 200 \\
+\midrule
+\textbf{Estimated two-station cost} & & & \textbf{1604} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The estimated cost is \$802 per station, excluding installation
+labor, test equipment, shipping and taxes. Antennas and feedlines
+account for \$560 of the system estimate. Actual cable lengths
+depend on the mounting locations.
+
+The balun and transformer are candidates pending RF matching and
+bias checks. The clock, memory, power and protection assemblies
+require final part numbers after board design. The estimate excludes
+external amplifiers and additional selective filters; their need
+depends on measured sensitivity with the local transmitter active.
 
 \clearpage
-\subsection{Bill of material}
-
-\clearpage
-\subsection{Source code and instructions}
+\section{Source code and instructions}
 
 The Python source code is located in the \texttt{simulations} folder.
 Use Python 3.10 or newer. Open a terminal in the project's root folder
 (the folder containing \texttt{simulations} and \texttt{report}).
 
-\subsubsection{Create and activate a virtual environment}
+\subsection{Create and activate a virtual environment}
 A virtual environment keeps the project's Python packages separate from other projects. Create it with: 
 \begin{verbatim}
     python -m venv .venv
@@ -219,32 +1247,34 @@ On macOS or Linux, you can activate it with
     source .venv/bin/activate
 \end{verbatim}
 
-\subsubsection{Install dependencies}
-With the environment active, upgrade pip and install NumPy, SciPy, and
-Matplotlib using the project's requirements file:
+\subsection{Install dependencies}
+With the environment active, upgrade pip and install NumPy, SciPy,
+Matplotlib, and SoundFile:
 \begin{verbatim}
 python -m pip install --upgrade pip
-python -m pip install -r simulations/requirements.txt
+python -m pip install numpy scipy matplotlib soundfile
 \end{verbatim}
 
-\subsubsection{Run the Python code}
-To print the link-budget calculations, run:
+\subsection{Run the Python code}
+Place two non-silent recordings in the project root under
+\verb|audio/input/station_a.wav| (West) and
+\verb|audio/input/station_b.wav| (East). Each must be at least one
+second long. The loader converts stereo to mono and resamples to
+48 kHz. The shorter input is padded with zeros to preserve both messages.
+If either file is missing, the test substitutes tones for both inputs.
+
+Run the speech test alone, or run the full suite including the speech test:
 \begin{verbatim}
-python simulations/link_budget.py
+python simulations/test_duplex.py
+python simulations/main.py
 \end{verbatim}
-Before running the full simulation, create an \texttt{audio} folder in
-the project root and place the two input recordings,
-\texttt{stationA\_mic.wav} and \texttt{stationB\_mic.wav}, inside it.
-Both recordings must be mono, 16-bit PCM WAV files sampled at 48,000 Hz.
-These input files are not included in the current project folder and
-must be supplied before the full simulation can run.
-Then execute:
-\begin{verbatim}
-python simulations/run_simulations.py
-\end{verbatim}
-The script saves plots and \texttt{results.json} in the \texttt{figures}
-folder and recovered audio in the \texttt{audio} folder. The supporting
-Python modules are imported by the simulation script.
+Confirm that the terminal prints \verb|Using recorded speech.|.
+\par\noindent The plot is saved as \verb|figures/speech_duplex.pdf|.
+\par\noindent In \verb|audio/output/|, \allowbreak\verb|speech_received_at_b.wav| contains
+the West recording received at East. The file \allowbreak\verb|speech_received_at_a.wav|
+contains the East recording received at West. The printed pass/fail
+result uses the baseline SNR. Compare the separate 1 dB noise-rise
+result with the 20 dB target as well.
 
 When finished, exit the virtual environment with:
 \begin{verbatim}
@@ -254,5 +1284,15 @@ For future runs, activate the existing environment again; it does not
 need to be recreated. If PowerShell blocks activation, use
 \verb|.\.venv\Scripts\python.exe| in place of \texttt{python} in the
 installation and run commands above; activation is then unnecessary.
+
+\subsection{Reproducing the figures}
+\raggedright
+The main script saves plots and CSV files in \verb|figures/|.
+With both recordings present, the duplex test produces
+\verb|speech_duplex.pdf|. To reproduce the separate tone comparison,
+run the duplex test in a project copy without the recordings.
+It writes \verb|demo_duplex.pdf| instead. The report reads the six PDF plots
+directly from \verb|../figures/| and the eight PNG diagrams from
+\verb|../diagrams/| when compiled from \verb|report/|.
 
 \end{document}

@@ -1,0 +1,85 @@
+=======================================================
+ESE 342 — Full-Duplex FM Communication System
+=======================================================
+
+Carrier: 905 MHz
+Path loss: 97.60 dB
+Received power: -111.35 dBm
+Noise floor: -127.00 dBm
+CNR: 15.65 dB
+Maximum offset: 4525 Hz
+
+Carrier: 925 MHz
+Path loss: 97.79 dB
+Received power: -111.54 dBm
+Noise floor: -127.00 dBm
+CNR: 15.46 dB
+Maximum offset: 4625 Hz
+
+Local transmitter leakage: -61.75 dBm
+
+--- FM Modulation and Demodulation ---
+Mean squared error: 5.886168e-30
+
+--- Frequency Spectrum ---
+
+Message frequency: 1000 Hz
+Modulation index: 5.00
+Carson bandwidth: 12000 Hz
+98% occupied bandwidth: 12000 Hz
+
+Message frequency: 3400 Hz
+Modulation index: 1.47
+Carson bandwidth: 16800 Hz
+98% occupied bandwidth: 13600 Hz
+
+--- SNR Performance ---
+CNR:   4.00 dB | Simulated:   8.38 dB | Theoretical:  17.78 dB
+CNR:   6.00 dB | Simulated:  14.49 dB | Theoretical:  19.78 dB
+CNR:   8.00 dB | Simulated:  21.19 dB | Theoretical:  21.78 dB
+CNR:  10.00 dB | Simulated:  24.27 dB | Theoretical:  23.78 dB
+CNR:  12.00 dB | Simulated:  26.43 dB | Theoretical:  25.78 dB
+CNR:  14.00 dB | Simulated:  28.47 dB | Theoretical:  27.78 dB
+CNR:  15.46 dB | Simulated:  29.99 dB | Theoretical:  29.24 dB
+CNR:  16.00 dB | Simulated:  30.59 dB | Theoretical:  29.78 dB
+CNR:  18.00 dB | Simulated:  32.42 dB | Theoretical:  31.78 dB
+CNR:  20.00 dB | Simulated:  34.57 dB | Theoretical:  33.78 dB
+CNR:  22.00 dB | Simulated:  36.39 dB | Theoretical:  35.78 dB
+CNR:  24.00 dB | Simulated:  38.40 dB | Theoretical:  37.78 dB
+
+--- Phase and Frequency Errors ---
+Offset: -4625.00 Hz | Estimated: -4411.58 Hz | Residual:  -213.42 Hz
+Offset: -3964.29 Hz | Estimated: -3794.50 Hz | Residual:  -169.79 Hz
+Offset: -3303.57 Hz | Estimated: -3170.47 Hz | Residual:  -133.10 Hz
+Offset: -2642.86 Hz | Estimated: -2528.21 Hz | Residual:  -114.65 Hz
+Offset: -1982.14 Hz | Estimated: -1893.06 Hz | Residual:   -89.09 Hz
+Offset: -1321.43 Hz | Estimated: -1271.01 Hz | Residual:   -50.42 Hz
+Offset:  -660.71 Hz | Estimated:  -653.06 Hz | Residual:    -7.65 Hz
+Offset:     0.00 Hz | Estimated:    -2.42 Hz | Residual:     2.42 Hz
+Offset:   660.71 Hz | Estimated:   607.89 Hz | Residual:    52.82 Hz
+Offset:  1321.43 Hz | Estimated:  1282.06 Hz | Residual:    39.36 Hz
+Offset:  1982.14 Hz | Estimated:  1913.24 Hz | Residual:    68.90 Hz
+Offset:  2642.86 Hz | Estimated:  2544.71 Hz | Residual:    98.15 Hz
+Offset:  3303.57 Hz | Estimated:  3172.42 Hz | Residual:   131.15 Hz
+Offset:  3964.29 Hz | Estimated:  3799.38 Hz | Residual:   164.91 Hz
+Offset:  4625.00 Hz | Estimated:  4384.62 Hz | Residual:   240.38 Hz
+
+--- Full-Duplex Communication ---
+Using recorded speech.
+
+West to East
+Recovered SNR: 10.46 dB
+SNR with 1 dB noise rise: 9.51 dB
+Residual frequency offset: 177.35 Hz
+Audio SNR requirement: FAIL
+
+East to West
+Recovered SNR: 7.08 dB
+SNR with 1 dB noise rise: 6.11 dB
+Residual frequency offset: -195.22 Hz
+Audio SNR requirement: FAIL
+
+=======================================================
+Simulation complete.
+Execution time: 7.34 seconds
+=======================================================
