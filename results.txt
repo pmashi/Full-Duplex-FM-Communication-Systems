@@ -81,5 +81,5 @@ Audio SNR requirement: FAIL
 
 =======================================================
 Simulation complete.
-Execution time: 7.34 seconds
+Execution time: 14.35 seconds
 =======================================================
